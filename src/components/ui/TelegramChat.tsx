@@ -3,6 +3,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { usePathname } from 'next/navigation'
 import { formatPhone, normalizePhone } from '@/lib/phone'
 import { useUI } from '@/context/UIContext'
+import { useAiEnabled } from '@/modules/ai/ui/useAiEnabled'
 
 interface Message {
   id: string
@@ -427,6 +428,7 @@ type Panel = 'chat' | 'callback' | null
 
 export function TelegramChat() {
   const ctx = useUI()
+  const aiOn = useAiEnabled()
   const [menuOpen, setMenuOpen] = useState(false)
   const [panel, setPanel] = useState<Panel>(null)
   const [unread, setUnread] = useState(0)
@@ -498,6 +500,7 @@ export function TelegramChat() {
   }, [ctx.chatNonce])
 
   const MENU_ITEMS = [
+    ...(aiOn ? [{ id: 'ai', icon: '✦', label: 'ИИ-консультант', color: '#C8102E', action: () => { setMenuOpen(false); ctx.openAi() } }] : []),
     { id: 'chat', icon: '💬', label: 'Написать в чат', color: '#229ED9', action: () => openPanel('chat') },
     { id: 'callback', icon: '📞', label: 'Обратный звонок', color: '#27ae60', action: () => openPanel('callback') },
     { id: 'tg', icon: '✈️', label: 'Telegram', color: '#229ED9', action: () => { window.open('https://t.me/bot_pumpdump_bot', '_blank'); setMenuOpen(false) } },

@@ -23,6 +23,12 @@ interface UICtx {
   chatAutoSend: boolean
   openChat: (prefill?: string, autoSend?: boolean) => void
   closeChat: () => void
+  aiOpen: boolean
+  aiPrefill: string
+  aiNonce: number
+  aiAutoSend: boolean
+  openAi: (prefill?: string, autoSend?: boolean) => void
+  closeAi: () => void
 }
 
 const UIContext = createContext<UICtx | null>(null)
@@ -37,6 +43,10 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
   const [chatPrefill, setChatPrefill] = useState('')
   const [chatNonce, setChatNonce] = useState(0)
   const [chatAutoSend, setChatAutoSend] = useState(false)
+  const [aiOpen, setAiOpen] = useState(false)
+  const [aiPrefill, setAiPrefill] = useState('')
+  const [aiNonce, setAiNonce] = useState(0)
+  const [aiAutoSend, setAiAutoSend] = useState(false)
 
   return (
     <UIContext.Provider value={{
@@ -68,6 +78,17 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
         setChatOpen(true)
       },
       closeChat: () => setChatOpen(false),
+      aiOpen,
+      aiPrefill,
+      aiNonce,
+      aiAutoSend,
+      openAi: (prefill?: string, autoSend?: boolean) => {
+        setAiPrefill(prefill ?? '')
+        setAiAutoSend(!!autoSend)
+        setAiNonce(n => n + 1)
+        setAiOpen(true)
+      },
+      closeAi: () => setAiOpen(false),
     }}>
       {children}
     </UIContext.Provider>

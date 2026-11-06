@@ -1,5 +1,6 @@
 'use client'
 import { useUI } from '@/context/UIContext'
+import { useAiEnabled } from '@/modules/ai/ui/useAiEnabled'
 
 interface Props {
   productTitle: string
@@ -8,7 +9,8 @@ interface Props {
 // Быстрые вопросы к менеджеру ("Ask Kev") — открывают виджет чата
 // (TelegramChat) с готовым текстом вопроса про конкретный товар.
 export function AskKevPresets({ productTitle }: Props) {
-  const { openChat } = useUI()
+  const { openChat, openAi } = useUI()
+  const aiOn = useAiEnabled()
 
   const presets = [
     { icon: '📐', auto: true, label: 'Как использовать?', text: `Подскажите, как правильно использовать «${productTitle}»?` },
@@ -26,7 +28,7 @@ export function AskKevPresets({ productTitle }: Props) {
             key={p.label}
             type="button"
             className="ask-kev-chip"
-            onClick={() => openChat(p.text, p.auto)}
+            onClick={() => (aiOn ? openAi(p.text, p.auto) : openChat(p.text, p.auto))}
           >
             <span>{p.icon}</span> {p.label}
           </button>

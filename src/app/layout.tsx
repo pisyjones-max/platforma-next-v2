@@ -18,6 +18,7 @@ import { ExitIntentTrigger } from '@/components/ui/ExitIntentTrigger'
 import { PromoBanner } from '@/components/ui/PromoBanner'
 import { PromosBanner } from '@/components/ui/PromosBanner'
 import { TelegramChat } from '@/components/ui/TelegramChat'
+import { AiConsultant } from '@/modules/ai/ui/AiConsultant'
 import { Analytics } from '@/components/ui/Analytics'
 import { ChromeVisible } from '@/components/ui/ChromeVisible'
 import { MetrikaHits } from '@/components/ui/MetrikaHits'
@@ -183,6 +184,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ChromeVisible><PromoBanner /></ChromeVisible>
             <ChromeVisible><PromosBanner /></ChromeVisible>
             <ChromeVisible><TelegramChat /></ChromeVisible>
+            <ChromeVisible><AiConsultant /></ChromeVisible>
             </CardProvider>
           </UIProvider>
         </CartProvider>
