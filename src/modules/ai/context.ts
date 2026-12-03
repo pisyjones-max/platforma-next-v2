@@ -55,7 +55,7 @@ export function currentProduct(page: string): { product: Product; href: string; 
   } catch { return null }
 }
 
-export function buildContext(page: string, userText: string): string {
+export function buildContext(page: string, userText: string, prevText = ''): string {
   const parts: string[] = []
 
   const cur = currentProduct(page)
@@ -63,7 +63,8 @@ export function buildContext(page: string, userText: string): string {
   else if (page.startsWith('/catalog/')) parts.push(`Покупатель сейчас в разделе каталога: ${page}`)
 
   try {
-    const results = findProducts(userText, 5)
+    const found = [...(prevText ? [...findProducts(`${prevText} ${userText}`, 4), ...findProducts(prevText, 4)] : []), ...findProducts(userText, 4)]
+    const results = found.filter((r, i) => found.findIndex(x => x.id === r.id) === i).slice(0, 8)
     if (results.length) {
       parts.push('ТОВАРЫ ИЗ КАТАЛОГА, НАЙДЕННЫЕ ПО ЗАПРОСУ (цены актуальные):\n' + results.map((r, i) =>
         `${i + 1}. ${r.title} — ${fmt(r.salePrice)} ₽ — ${SITE_URL}${r.href}` +
