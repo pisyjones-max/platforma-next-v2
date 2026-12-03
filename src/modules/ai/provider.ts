@@ -18,7 +18,7 @@ export async function complete(messages: ChatMsg[]): Promise<CompletionResult> {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${p.apiKey}` },
         signal: AbortSignal.timeout(AI_TIMEOUT_MS),
-        body: JSON.stringify({ model: p.model, messages, temperature: 0.3, max_tokens: AI_MAX_TOKENS }),
+        body: JSON.stringify({ model: p.model, messages, temperature: 0.3, max_tokens: AI_MAX_TOKENS, ...(p.baseUrl.includes('polza.ai') ? { reasoning: { enabled: false } } : {}) }),
       })
       if (!res.ok) {
         errors.push(`${p.name}: HTTP ${res.status}`)
