@@ -10,6 +10,19 @@ import { DELIVERY_TAGLINE } from '@/lib/constants'
 import { SITE_URL } from '@/lib/site'
 import type { Product } from '@/types/catalog'
 
+const STOP = new Set(('нужен нужна нужно нужны для дома дом дачи дачу дача что чем как какой какая какие посоветуете посоветуйте подскажите помогите выбрать хочу мне нам или есть ли это этот под над при про можно подойдет сколько стоит цена купить здравствуйте привет пожалуйста вас вы мой моя наш').split(' '))
+
+/** Поиск требует совпадения всех слов, поэтому из живой фразы берём только значимые. */
+function findProducts(text: string, limit: number) {
+  const words = text.toLowerCase().replace(/ё/g, 'е').split(/[^a-zа-я0-9]+/).filter(w => w.length > 2 && !STOP.has(w)).slice(0, 6)
+  if (!words.length) return []
+  const all = searchProducts(words.join(' '), limit).results
+  if (all.length) return all
+  const perWord = words.map(w => searchProducts(w, limit)).filter(r => r.total > 0)
+    .sort((a, b) => Number(a.approximate) - Number(b.approximate))
+  return perWord[0]?.results ?? []
+}
+
 const PRODUCT_PATH = /^\/catalog\/([^/]+)\/([^/?#]+)/
 
 function describeProduct(p: Product, href?: string): string {
@@ -50,7 +63,7 @@ export function buildContext(page: string, userText: string): string {
   else if (page.startsWith('/catalog/')) parts.push(`Покупатель сейчас в разделе каталога: ${page}`)
 
   try {
-    const { results } = searchProducts(userText, 5)
+    const results = findProducts(userText, 5)
     if (results.length) {
       parts.push('ТОВАРЫ ИЗ КАТАЛОГА, НАЙДЕННЫЕ ПО ЗАПРОСУ (цены актуальные):\n' + results.map((r, i) =>
         `${i + 1}. ${r.title} — ${fmt(r.salePrice)} ₽ — ${SITE_URL}${r.href}` +

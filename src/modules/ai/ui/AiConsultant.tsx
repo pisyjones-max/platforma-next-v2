@@ -43,6 +43,9 @@ export function AiConsultant() {
   const [showHistory, setShowHistory] = useState(false)
   const [handoff, setHandoff] = useState(false)
   const [ready, setReady] = useState(false)
+  const [leadOpen, setLeadOpen] = useState(false)
+  const [lead, setLead] = useState({ name: '', phone: '', agree: false })
+  const [leadState, setLeadState] = useState<'idle' | 'busy' | 'done' | 'error'>('idle')
   const bottomRef = useRef<HTMLDivElement>(null)
   const taRef = useRef<HTMLTextAreaElement>(null)
   const vidRef = useRef('')
@@ -165,6 +168,20 @@ export function AiConsultant() {
 
   const callManager = () => { ctx.closeAi(); ctx.openChat() }
 
+  const sendLead = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!lead.agree || leadState === 'busy') return
+    setLeadState('busy')
+    try {
+      const r = await fetch('/api/order/callback', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: lead.phone, product: `Чат-консультант. Имя: ${lead.name.trim()}. Страница: ${pathname}` }),
+      })
+      const d = await r.json()
+      setLeadState(d?.ok || d?.saved || d?.duplicate ? 'done' : 'error')
+    } catch { setLeadState('error') }
+  }
+
   if (!ctx.aiOpen) return null
   const suggestions = onProduct ? SUGGEST_PRODUCT : SUGGEST_GENERAL
 
@@ -172,12 +189,12 @@ export function AiConsultant() {
     <>
       <style>{CSS}</style>
       <div className="ai-backdrop" onClick={ctx.closeAi} />
-      <aside className="ai-panel" role="dialog" aria-label="ИИ-консультант PLATFORMA">
+      <aside className="ai-panel" role="dialog" aria-label="Консультант PLATFORMA">
         <header className="ai-head">
           <div className="ai-logo">✦</div>
           <div className="ai-title">
             <b>Консультант PLATFORMA</b>
-            <span>ИИ-помощник · знает каталог магазина</span>
+            <span>Поможем подобрать материалы</span>
           </div>
           <button className="ai-icon" onClick={() => setShowHistory(s => !s)} aria-label="История диалогов" title="История диалогов">🕘</button>
           <button className="ai-icon" onClick={newConv} aria-label="Новый диалог" title="Новый диалог">＋</button>
@@ -235,6 +252,15 @@ export function AiConsultant() {
         </div>
 
         <footer className="ai-foot">
+          {leadOpen && (leadState === 'done'
+            ? <div className="ai-note">Спасибо! Менеджер перезвонит вам.</div>
+            : <form className="ai-lead" onSubmit={sendLead}>
+                <input required maxLength={60} placeholder="Ваше имя" autoComplete="name" value={lead.name} onChange={e => setLead({ ...lead, name: e.target.value })} />
+                <input required type="tel" maxLength={30} placeholder="Телефон" autoComplete="tel" value={lead.phone} onChange={e => setLead({ ...lead, phone: e.target.value })} />
+                <label><input type="checkbox" required checked={lead.agree} onChange={e => setLead({ ...lead, agree: e.target.checked })} /> <span>Согласен на обработку персональных данных по <a href="/privacy" target="_blank">политике</a></span></label>
+                {leadState === 'error' && <div className="ai-bubble err">Не получилось отправить. Проверьте номер.</div>}
+                <button type="submit" disabled={leadState === 'busy'}>Жду звонка</button>
+              </form>)}
           <div className="ai-inputbox">
             <textarea
               ref={taRef} rows={1} value={input} maxLength={2000}
@@ -249,7 +275,7 @@ export function AiConsultant() {
             <button className="ai-send" onClick={() => send(input)} disabled={busy || !input.trim()} aria-label="Отправить">➤</button>
           </div>
           <div className="ai-disclaimer">
-            ИИ может ошибаться. Наличие и сроки уточняйте у менеджера. <button className="ai-link" onClick={callManager}>Позвать менеджера</button>
+            Отвечает виртуальный помощник. <button className="ai-link" onClick={() => setLeadOpen(o => !o)}>Заказать звонок</button> · <button className="ai-link" onClick={callManager}>Чат с менеджером</button>
           </div>
         </footer>
       </aside>
@@ -306,6 +332,10 @@ const CSS = `
 .ai-dots i:nth-child(2){animation-delay:.2s}.ai-dots i:nth-child(3){animation-delay:.4s}
 .ai-note{text-align:center;font-size:13px;color:#666;background:#f6f6f6;border-radius:10px;padding:8px 12px}
 .ai-foot{padding:8px 12px max(10px,env(safe-area-inset-bottom));border-top:1px solid #eee;background:#fff}
+.ai-lead{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.ai-lead input:not([type=checkbox]){border:1px solid #d9d9d9;border-radius:10px;padding:9px 12px;font-size:16px}
+.ai-lead label{display:flex;gap:8px;font-size:12px;color:#666}
+.ai-lead button{border:none;border-radius:10px;background:#C8102E;color:#fff;padding:10px;cursor:pointer;font-size:14px}
 .ai-inputbox{display:flex;align-items:flex-end;gap:8px;border:1px solid #d9d9d9;border-radius:22px;padding:6px 6px 6px 14px;background:#fff}
 .ai-inputbox:focus-within{border-color:#999}
 .ai-inputbox textarea{flex:1;border:none;outline:none;resize:none;font:inherit;font-size:16px;line-height:1.4;max-height:140px;padding:6px 0;background:transparent}

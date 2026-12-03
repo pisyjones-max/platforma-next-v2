@@ -500,7 +500,7 @@ export function TelegramChat() {
   }, [ctx.chatNonce])
 
   const MENU_ITEMS = [
-    ...(aiOn ? [{ id: 'ai', icon: '✦', label: 'ИИ-консультант', color: '#C8102E', action: () => { setMenuOpen(false); ctx.openAi() } }] : []),
+    ...(aiOn ? [{ id: 'ai', icon: '✦', label: 'Консультант', color: '#C8102E', action: () => { setMenuOpen(false); ctx.openAi() } }] : []),
     { id: 'chat', icon: '💬', label: 'Написать в чат', color: '#229ED9', action: () => openPanel('chat') },
     { id: 'callback', icon: '📞', label: 'Обратный звонок', color: '#27ae60', action: () => openPanel('callback') },
     { id: 'tg', icon: '✈️', label: 'Telegram', color: '#229ED9', action: () => { window.open('https://t.me/bot_pumpdump_bot', '_blank'); setMenuOpen(false) } },
