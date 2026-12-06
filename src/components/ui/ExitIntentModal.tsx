@@ -80,7 +80,7 @@ export function ExitIntentModal() {
               background: 'rgba(0,0,0,.3)', borderRadius: 12, padding: '8px 18px' }}>
               <span style={{ fontSize: 12, opacity: 0.7, letterSpacing: 0.5 }}>ПРЕДЛОЖЕНИЕ ИСТЕКАЕТ ЧЕРЕЗ</span>
               <span style={{
-                fontFamily: 'monospace', fontSize: 20, fontWeight: 800, color: '#7ecc9a',
+                fontFamily: 'monospace', fontSize: 20, fontWeight: 800, color: '#E8531D',
                 letterSpacing: 2,
               }}>{mm}:{ss}</span>
             </div>
@@ -92,7 +92,7 @@ export function ExitIntentModal() {
               <button key={t} onClick={() => setTab(t)} style={{
                 flex: 1, padding: '13px 0',
                 background: tab === t ? 'var(--surface)' : 'var(--surface2)',
-                border: 'none', borderBottom: tab === t ? '2px solid #7ecc9a' : '2px solid transparent',
+                border: 'none', borderBottom: tab === t ? '2px solid #E8531D' : '2px solid transparent',
                 color: tab === t ? 'var(--text)' : 'var(--muted)',
                 fontWeight: tab === t ? 700 : 400,
                 fontSize: 14, cursor: 'pointer', transition: 'all .15s',
@@ -121,7 +121,7 @@ export function ExitIntentModal() {
                   onClick={() => { closeExit(); openLoyalty() }}
                   style={{
                     width: '100%', height: 52, borderRadius: 12,
-                    background: 'linear-gradient(135deg, #7ecc9a 0%, #4caf70 100%)',
+                    background: 'linear-gradient(135deg, #E8531D 0%, #4caf70 100%)',
                     color: '#0d1f14', border: 'none',
                     fontSize: 15.5, fontWeight: 800, cursor: 'pointer',
                     transition: 'filter .15s',
@@ -158,7 +158,7 @@ export function ExitIntentModal() {
                       onClick={handleCallback}
                       style={{
                         width: '100%', height: 52, borderRadius: 12,
-                        background: 'linear-gradient(135deg, #7ecc9a 0%, #4caf70 100%)',
+                        background: 'linear-gradient(135deg, #E8531D 0%, #4caf70 100%)',
                         color: '#0d1f14', border: 'none',
                         fontSize: 15.5, fontWeight: 800, cursor: 'pointer',
                       }}

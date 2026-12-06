@@ -81,7 +81,7 @@ export default function DeliveryPage() {
         </p>
       </div>
 
-      <div style={{ background: 'linear-gradient(135deg, #192C1E, #253d2b)', borderRadius: 16, padding: '28px 32px', color: '#fff', marginBottom: 32 }}>
+      <div style={{ background: 'linear-gradient(135deg, #1B2329, #253d2b)', borderRadius: 16, padding: '28px 32px', color: '#fff', marginBottom: 32 }}>
         <div style={{ fontFamily: 'var(--fh)', fontSize: 18, fontWeight: 700, marginBottom: 8 }}>
           🚚 Быстрая доставка
         </div>

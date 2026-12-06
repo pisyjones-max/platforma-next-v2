@@ -19,7 +19,7 @@ export default function AboutPage() {
 
       {/* Hero */}
       <div style={{
-        background: 'linear-gradient(135deg, #192C1E 0%, #253d2b 100%)',
+        background: 'linear-gradient(135deg, #1B2329 0%, #253d2b 100%)',
         borderRadius: 20, padding: '40px 36px', color: '#fff', marginBottom: 40,
       }}>
         <div style={{ fontFamily: 'var(--fh)', fontSize: 24, fontWeight: 800, marginBottom: 16 }}>

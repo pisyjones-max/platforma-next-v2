@@ -180,7 +180,7 @@ export function SosediFunnel() {
               <defs>
                 <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stopColor="#2a4230" />
-                  <stop offset="100%" stopColor="#0f1f14" />
+                  <stop offset="100%" stopColor="#2A353D" />
                 </linearGradient>
               </defs>
               <rect x="2" y="2" width="336" height="206" rx="18" fill="url(#cardGrad)" stroke="rgba(200,150,12,0.4)" />

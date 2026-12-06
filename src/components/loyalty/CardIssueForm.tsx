@@ -110,7 +110,7 @@ export function CardIssueForm({
                 onClick={copyLink}
                 style={{
                   padding: '0 14px', borderRadius: 10, border: 'none',
-                  background: 'linear-gradient(135deg, #7ecc9a, #4caf70)', color: '#0d1f14',
+                  background: 'linear-gradient(135deg, #E8531D, #4caf70)', color: '#0d1f14',
                   fontWeight: 700, fontSize: 13, cursor: 'pointer', whiteSpace: 'nowrap',
                 }}
               >
@@ -166,7 +166,7 @@ export function CardIssueForm({
         disabled={status === 'sending'}
         style={{
           marginTop: 4, padding: '13px 20px', borderRadius: 12, border: 'none',
-          background: 'linear-gradient(135deg, #7ecc9a, #4caf70)', color: '#0d1f14',
+          background: 'linear-gradient(135deg, #E8531D, #4caf70)', color: '#0d1f14',
           fontWeight: 800, fontSize: 15, cursor: status === 'sending' ? 'default' : 'pointer',
           opacity: status === 'sending' ? 0.7 : 1,
         }}

@@ -2,7 +2,7 @@ import { SITE_URL } from '@/lib/site'
 import { organizationSchema, websiteSchema, jsonLdScriptProps } from '@/lib/schema'
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
-import { Unbounded, Geologica } from 'next/font/google'
+import { Onest } from 'next/font/google'
 import { CartProvider } from '@/context/CartContext'
 import { UIProvider } from '@/context/UIContext'
 import { CardProvider } from '@/context/CardContext'
@@ -23,35 +23,13 @@ import { ChromeVisible } from '@/components/ui/ChromeVisible'
 import { MetrikaHits } from '@/components/ui/MetrikaHits'
 import './globals.css'
 
-// Раньше шрифты подключались через @import url("https://fonts.googleapis.com/...")
-// в globals.css — это render-blocking запрос: браузер должен скачать CSS,
-// распарсить @import, сходить на fonts.googleapis.com, получить оттуда ещё
-// один CSS, и только потом скачать сами файлы шрифтов с fonts.gstatic.com.
-// На медленном 4G (как в тесте PageSpeed) это добавляет несколько round-trip'ов
-// ещё до первой отрисовки текста — отсюда красные FCP/LCP.
-// next/font/google скачивает шрифты на этапе сборки и раздаёт их с того же
-// домена, что и сайт: внешних запросов к Google больше нет вообще.
-//
-// Unbounded и Geologica — вариативные шрифты, но у Geologica ПОМИМО насыщенности
-// (wght) есть ещё 3 неиспользуемые оси: наклон (slnt), курсив (CRSV) и резкость
-// (SHRP). Полный вариативный файл тянет вес всех этих осей разом, из-за чего он
-// получается тяжелее по байтам, чем три отдельных файла с конкретными
-// начертаниями — на практике это и просадило LCP (4,9с вместо 3,7с), несмотря
-// на то что запросов стало меньше (5 -> 2). На медленном 4G размер файла важнее
-// количества round-trip'ов. Поэтому явно перечисляем только те начертания,
-// которые реально используются на сайте.
-const unbounded = Unbounded({
+// Один шрифт Onest (кириллица + латиница) через next/font/google: self-hosted,
+// без внешних запросов к Google Fonts. Заменяет Unbounded и Geologica.
+const onest = Onest({
   subsets: ['cyrillic', 'latin'],
-  weight: ['700', '800'],
+  weight: ['400', '500', '600', '800'],
   display: 'swap',
-  variable: '--font-unbounded',
-})
-
-const geologica = Geologica({
-  subsets: ['cyrillic', 'latin'],
-  weight: ['400', '500', '600'],
-  display: 'swap',
-  variable: '--font-geologica',
+  variable: '--font-onest',
 })
 
 export const metadata: Metadata = {
@@ -103,7 +81,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`${unbounded.variable} ${geologica.variable}`}>
+    <html lang="ru" className={onest.variable}>
       <head>
         {/* Schema.org: Organization + WebSite */}
         <script {...jsonLdScriptProps(organizationSchema())} />

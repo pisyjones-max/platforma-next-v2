@@ -200,13 +200,13 @@ export function PromoBanner() {
         overflow: 'hidden',
       }}>
         {/* Верхняя акцентная полоса */}
-        <div style={{ height: 4, background: 'linear-gradient(90deg, #7ecc9a 0%, #4caf70 100%)' }} />
+        <div style={{ height: 4, background: 'linear-gradient(90deg, #E8531D 0%, #4caf70 100%)' }} />
 
         <div style={{ padding: '18px 20px 20px 20px' }}>
           {/* Бейдж + закрыть */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
             <span style={{
-              background: '#7ecc9a', color: '#0d1f14',
+              background: '#E8531D', color: '#0d1f14',
               fontSize: 11, fontWeight: 800, letterSpacing: 1.2,
               padding: '3px 10px', borderRadius: 20, textTransform: 'uppercase',
             }}>{banner.badge}</span>
@@ -240,7 +240,7 @@ export function PromoBanner() {
             onClick={handleCta}
             style={{
               width: '100%', padding: '14px 0',
-              background: 'linear-gradient(135deg, #7ecc9a 0%, #5ab87a 100%)',
+              background: 'linear-gradient(135deg, #E8531D 0%, #5ab87a 100%)',
               border: 'none', borderRadius: 12,
               color: '#0d1f14', fontWeight: 800, fontSize: 14.5,
               cursor: 'pointer', transition: 'transform .15s, filter .15s',
@@ -257,7 +257,7 @@ export function PromoBanner() {
             {banners.map((_, i) => (
               <div key={i} onClick={() => setBannerIdx(i)} style={{
                 width: i === bannerIdx ? 20 : 6, height: 6, borderRadius: 3,
-                background: i === bannerIdx ? '#7ecc9a' : 'rgba(255,255,255,.2)',
+                background: i === bannerIdx ? '#E8531D' : 'rgba(255,255,255,.2)',
                 transition: 'all .3s', cursor: 'pointer',
               }} />
             ))}

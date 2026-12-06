@@ -318,7 +318,7 @@ export function ProductPage({ product, categorySlug, categoryName, groupSlug, gr
                   <input className="finp" placeholder="+7 (___) ___-__-__" value={callPhone} inputMode="tel"
                     onFocus={() => { if (!callPhone) setCallPhone('+7') }}
                     onChange={e => { setCallPhone(formatPhone(e.target.value)); setCallErr(false) }}
-                    style={{ marginBottom: 8, ...(callErr ? { borderColor: '#BF3E22' } : {}) }} />
+                    style={{ marginBottom: 8, ...(callErr ? { borderColor: '#E8531D' } : {}) }} />
                   <button className="prod-add-btn" onClick={handleCall}>Перезвоните мне</button>
                   <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 6 }}>
                     Нажимая кнопку, вы соглашаетесь с{' '}
@@ -405,7 +405,7 @@ export function ProductPage({ product, categorySlug, categoryName, groupSlug, gr
                       {item.q}
                     </span>
                     <span style={{
-                      fontSize: 18, color: isOpen ? '#7ecc9a' : 'var(--muted)',
+                      fontSize: 18, color: isOpen ? '#E8531D' : 'var(--muted)',
                       transition: 'transform .25s, color .2s',
                       transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
                       flexShrink: 0, lineHeight: 1,

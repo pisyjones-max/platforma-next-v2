@@ -61,7 +61,7 @@ export function HomeCalculator() {
             <button key={m.id} onClick={() => setMode(m.id)} style={{
               display: 'flex', alignItems: 'center', gap: 6,
               padding: '8px 14px', borderRadius: 10,
-              border: `2px solid ${mode === m.id ? '#7ecc9a' : 'var(--border)'}`,
+              border: `2px solid ${mode === m.id ? '#E8531D' : 'var(--border)'}`,
               background: mode === m.id ? 'rgba(126,204,154,.12)' : 'var(--bg)',
               color: mode === m.id ? '#3d7a54' : 'var(--muted)',
               fontWeight: mode === m.id ? 700 : 400,
@@ -83,7 +83,7 @@ export function HomeCalculator() {
             style={{
               display: 'inline-block',
               padding: '12px 20px',
-              background: 'linear-gradient(135deg, #7ecc9a, #4caf70)',
+              background: 'linear-gradient(135deg, #E8531D, #4caf70)',
               borderRadius: 12,
               color: '#0d1f14',
               fontWeight: 800,

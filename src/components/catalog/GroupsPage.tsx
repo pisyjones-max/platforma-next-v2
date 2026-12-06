@@ -53,7 +53,7 @@ export function GroupsPage({
           <div className="home-hero-badge">🏠 Кровля · Фасады · Изоляция</div>
           <h1 className="home-hero-title">
             Строительные материалы<br />
-            <span style={{ color: '#7ECC9A' }}>с доставкой по МО</span>
+            <span style={{ color: '#E8531D' }}>с доставкой по МО</span>
           </h1>
           <p className="home-hero-sub">
             {totalProducts} товаров в наличии · Цены ниже конкурентов · Доставка от 1 дня
@@ -170,7 +170,7 @@ export function GroupsPage({
           {PHONE_CALLS_ENABLED && (
           <a href={`tel:${PHONE_NUMBER}`} style={{
             padding: '12px 22px', borderRadius: 12,
-            background: '#7ecc9a', color: '#0d1f14',
+            background: '#E8531D', color: '#0d1f14',
             fontWeight: 800, fontSize: 15, textDecoration: 'none',
           }}>
             📞 Позвонить

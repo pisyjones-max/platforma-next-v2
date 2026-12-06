@@ -159,7 +159,7 @@ export default async function CityDeliveryPage({ params }: { params: Promise<{ c
       )}
 
       <div style={{
-        background: 'linear-gradient(135deg, #192C1E, #253d2b)',
+        background: 'linear-gradient(135deg, #1B2329, #253d2b)',
         borderRadius: 16, padding: '32px', color: '#fff',
         display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 20,
       }}>

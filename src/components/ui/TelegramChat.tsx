@@ -214,13 +214,13 @@ function CallbackForm({ onClose }: { onClose: () => void }) {
       <input
         value={name} onChange={e => setName(e.target.value)}
         placeholder="Ваше имя"
-        style={{ width: '100%', border: '1px solid #e4e1da', borderRadius: 10, padding: '10px 12px', fontSize: 14, outline: 'none', marginBottom: 10, boxSizing: 'border-box' }}
+        style={{ width: '100%', border: '1px solid #C9D0CD', borderRadius: 10, padding: '10px 12px', fontSize: 14, outline: 'none', marginBottom: 10, boxSizing: 'border-box' }}
       />
       <input
         value={phone} onChange={e => setPhone(formatPhone(e.target.value))}
         onFocus={() => { if (!phone) setPhone('+7') }}
         placeholder="+7 (___) ___-__-__" inputMode="tel"
-        style={{ width: '100%', border: '1px solid #e4e1da', borderRadius: 10, padding: '10px 12px', fontSize: 14, outline: 'none', marginBottom: 14, boxSizing: 'border-box' }}
+        style={{ width: '100%', border: '1px solid #C9D0CD', borderRadius: 10, padding: '10px 12px', fontSize: 14, outline: 'none', marginBottom: 14, boxSizing: 'border-box' }}
       />
       <button onClick={send} disabled={!normalizePhone(phone) || sending} style={{
         width: '100%', padding: '12px', background: '#C8102E', color: '#fff',
@@ -396,7 +396,7 @@ function ChatWindow({ prefill, prefillNonce, autoSend, onStatus }: { prefill: st
           <>
             <input value={name} onChange={e => setName(e.target.value)} onKeyDown={handleKey}
               placeholder="Ваше имя..."
-              style={{ flex: 1, border: '1px solid #e4e1da', borderRadius: 10, padding: '10px 12px', fontSize: 14, outline: 'none' }} />
+              style={{ flex: 1, border: '1px solid #C9D0CD', borderRadius: 10, padding: '10px 12px', fontSize: 14, outline: 'none' }} />
             <button onClick={startChat} disabled={!name.trim()} style={{
               background: '#229ED9', border: 'none', color: '#fff', width: 38, height: 38,
               borderRadius: 10, fontSize: 18, cursor: 'pointer', opacity: name.trim() ? 1 : 0.5,
@@ -407,7 +407,7 @@ function ChatWindow({ prefill, prefillNonce, autoSend, onStatus }: { prefill: st
           <>
             <textarea value={input} onChange={e => { setInput(e.target.value); if (e.target.value) window.dispatchEvent(new Event('plt-typing')) }} onKeyDown={handleKey}
               placeholder="Написать сообщение..." rows={1}
-              style={{ flex: 1, border: '1px solid #e4e1da', borderRadius: 10, padding: '10px 12px', fontSize: 14, outline: 'none', resize: 'none', maxHeight: 80, overflowY: 'auto' }} />
+              style={{ flex: 1, border: '1px solid #C9D0CD', borderRadius: 10, padding: '10px 12px', fontSize: 14, outline: 'none', resize: 'none', maxHeight: 80, overflowY: 'auto' }} />
             <button onClick={send} disabled={!input.trim() || sending} style={{
               background: '#229ED9', border: 'none', color: '#fff', width: 38, height: 38,
               borderRadius: 10, fontSize: 16, cursor: 'pointer',

@@ -31,7 +31,7 @@ export function Footer() {
           </span>
           <span style={{
             flexShrink: 0, fontSize: 13, fontWeight: 700, color: '#fff',
-            background: '#BF3E22', padding: '8px 16px', borderRadius: 8, whiteSpace: 'nowrap',
+            background: '#E8531D', padding: '8px 16px', borderRadius: 8, whiteSpace: 'nowrap',
           }}>
             Перейти на sk-craft →
           </span>
@@ -41,7 +41,7 @@ export function Footer() {
           {/* Бренд */}
           <div>
             <div style={{ fontFamily: 'var(--fh)', fontSize: 18, fontWeight: 800, color: '#fff', marginBottom: 10 }}>
-              PLAT<span style={{ color: '#7ECC9A' }}>FORMA</span>
+              PLAT<span style={{ color: '#E8531D' }}>FORMA</span>
             </div>
             <p style={{ fontSize: 13, lineHeight: 1.7, marginBottom: 14 }}>
               Кровельные и строительные материалы с доставкой по Московской области
@@ -58,23 +58,23 @@ export function Footer() {
           <div>
             <div style={{ color: '#fff', fontWeight: 600, fontSize: 13, marginBottom: 12, textTransform: 'uppercase', letterSpacing: '1px' }}>Контакты</div>
             {PHONE_CALLS_ENABLED && (
-            <a href={`tel:${PHONE_NUMBER}`} style={{ color: '#7ECC9A', fontWeight: 700, fontSize: 15.5, display: 'block', marginBottom: 8, textDecoration: 'none' }}>
+            <a href={`tel:${PHONE_NUMBER}`} style={{ color: '#E8531D', fontWeight: 700, fontSize: 15.5, display: 'block', marginBottom: 8, textDecoration: 'none' }}>
               {PHONE_NUMBER}
             </a>
             )}
             <p style={{ fontSize: 13, marginBottom: 6 }}>
               {MAX_PROFILE_URL
-                ? <a href={MAX_PROFILE_URL} target="_blank" rel="noopener noreferrer" style={{ color: '#7ECC9A', textDecoration: 'none', fontWeight: 600 }}>MAX: {MAX_ACCOUNT_LABEL}</a>
+                ? <a href={MAX_PROFILE_URL} target="_blank" rel="noopener noreferrer" style={{ color: '#E8531D', textDecoration: 'none', fontWeight: 600 }}>MAX: {MAX_ACCOUNT_LABEL}</a>
                 : <span>MAX: {MAX_ACCOUNT_LABEL}</span>}
               <span style={{ opacity: 0.5 }}> · только сообщения</span>
             </p>
             <p style={{ fontSize: 13, marginBottom: 12 }}>
-              <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: '#7ECC9A', textDecoration: 'none' }}>✉️ {CONTACT_EMAIL}</a>
+              <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: '#E8531D', textDecoration: 'none' }}>✉️ {CONTACT_EMAIL}</a>
             </p>
             <p style={{ fontSize: 13, marginBottom: 6 }}>Пн–Пт: {WORK_HOURS.weekday.start}:00–{WORK_HOURS.weekday.end}:00</p>
             <p style={{ fontSize: 13, marginBottom: 12 }}>Сб: {WORK_HOURS.saturday.start}:00–{WORK_HOURS.saturday.end}:00</p>
             <a href={YANDEX_MAPS_URL} target="_blank" rel="noopener noreferrer"
-              style={{ fontSize: 13, color: '#7ECC9A', textDecoration: 'none' }}>
+              style={{ fontSize: 13, color: '#E8531D', textDecoration: 'none' }}>
               📍 Показать на карте
             </a>
           </div>

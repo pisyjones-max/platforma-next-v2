@@ -147,7 +147,7 @@ export function FacadeHubPage({ options, faq }: Props) {
                     {item.q}
                   </span>
                   <span style={{
-                    fontSize: 18, color: isOpen ? '#7ecc9a' : 'var(--muted)',
+                    fontSize: 18, color: isOpen ? '#E8531D' : 'var(--muted)',
                     transition: 'transform .25s, color .2s',
                     transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
                     flexShrink: 0, lineHeight: 1,
@@ -183,7 +183,7 @@ export function FacadeHubPage({ options, faq }: Props) {
         <a
           href="https://t.me/platforma_roof" target="_blank" rel="noopener noreferrer"
           style={{
-            padding: '12px 24px', background: 'linear-gradient(135deg, #7ecc9a, #4caf70)',
+            padding: '12px 24px', background: 'linear-gradient(135deg, #E8531D, #4caf70)',
             borderRadius: 10, color: '#0d1f14', fontWeight: 800, fontSize: 15,
             textDecoration: 'none', whiteSpace: 'nowrap', flexShrink: 0,
           }}

@@ -49,7 +49,7 @@ export function Header() {
         <button onClick={openLoyalty} className="hbt-quick" style={{
           gap: 6, padding: '0 11px', height: 34,
           borderRadius: 8, background: 'rgba(200,150,12,.15)', border: '1px solid rgba(200,150,12,.3)',
-          color: '#C8960C', fontSize: 13, fontWeight: 600, cursor: 'pointer', transition: 'all .15s',
+          color: '#E8531D', fontSize: 13, fontWeight: 600, cursor: 'pointer', transition: 'all .15s',
           whiteSpace: 'nowrap',
         }}
           onMouseEnter={e => (e.currentTarget.style.background = 'rgba(200,150,12,.25)')}
@@ -115,7 +115,7 @@ export function Header() {
         {PHONE_CALLS_ENABLED && (
 
         <a href={`tel:${PHONE_NUMBER}`} className="hdr-phone" style={{
-          color: '#7ECC9A', fontWeight: 700, fontSize: 15,
+          color: '#E8531D', fontWeight: 700, fontSize: 15,
           textDecoration: 'none', whiteSpace: 'nowrap', padding: '0 8px',
         }}>
           {PHONE_NUMBER}
