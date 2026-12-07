@@ -5,6 +5,7 @@ ENVF=$APP/.env.local
 mask() { sed -E 's#bot[0-9]+:[A-Za-z0-9_-]+#bot***#g; s#(key=|token=|KEY=|Bearer )[A-Za-z0-9._-]+#\1***#gI'; }
 envv() { grep -E "^$1=" $ENVF | head -1 | cut -d= -f2- | sed -E 's/^["'"'"']|["'"'"']$//g'; }
 
+main() {
 echo "== date/uptime"; date; uptime
 echo "== pm2"; pm2 status 2>&1 | cut -c1-140
 echo "== деплой: последний коммит на сервере"; git -C $APP log --oneline -3 2>&1 | cut -c1-120
@@ -35,3 +36,6 @@ echo "== tg-poller"; pm2 describe tg-poller 2>&1 | grep -E "status|restarts|upti
 tail -15 ~/.pm2/logs/tg-poller-error.log 2>/dev/null | cut -c1-250 | mask
 tail -8 ~/.pm2/logs/tg-poller-out.log 2>/dev/null | cut -c1-250 | mask
 echo "== память/диск"; free -m | sed -n 2p; df -h / | tail -1
+}
+# вывод чистим от битых байтов/NUL и ограничиваем размер: иначе GitHub API отдаёт "Server Error" при сохранении лога
+main 2>&1 | iconv -c -f UTF-8 -t UTF-8 | tr -d '\000' | head -c 40000
