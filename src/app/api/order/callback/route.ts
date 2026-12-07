@@ -1,6 +1,6 @@
 import { crmTrackForm } from '@/lib/crmServer'
 import { NextRequest, NextResponse } from 'next/server'
-import { sendTG, tgEsc } from '@/lib/telegram'
+import { sendTG, tgEsc, quickReplyKeyboard } from '@/lib/telegram'
 import { saveLead, markDelivered } from '@/lib/orderStore'
 import { bumpGoal } from '@/lib/metricsStore'
 import { normalizePhone, formatPhone, isPlausiblePhone } from '@/lib/phone'
@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
     `🕐 ${new Date().toLocaleString('ru-RU')}`
   await crmTrackForm({ type: 'callback', phone: norm, text: product })
   const lead = await saveLead({ kind: 'callback', phone: shown, note: product })
-  const ok = await sendTG(text)
+  const ok = await sendTG(text, quickReplyKeyboard(lead.id, 'callback'))
   if (ok) await markDelivered(lead)
   bumpGoal('callback').catch(() => {})
   return NextResponse.json({ ok, saved: true })

@@ -23,11 +23,36 @@ export function tgEsc(s: string) {
   return String(s || '').replace(/([_*`\[])/g, '\\$1')
 }
 
-async function tgRequest(token: string, chatId: string, text: string, markdown: boolean) {
+// Инлайн-клавиатура Telegram (кнопки под сообщением)
+export type TgReplyMarkup = { inline_keyboard: { text: string; callback_data?: string; url?: string }[][] }
+
+// Кнопки быстрого ответа клиенту под карточкой заказа / заявки на звонок.
+// callback_data = qr:<действие>:<id заказа из журнала>; обрабатывает scripts/tg-poller.js
+// (лимит Telegram на callback_data — 64 байта, id вида 1765113600000-ab12 укладывается).
+export function quickReplyKeyboard(leadId: string, kind: 'order' | 'callback' = 'order'): TgReplyMarkup {
+  const b = (text: string, action: string) => ({ text, callback_data: `qr:${action}:${leadId}` })
+  const rows = [
+    [b('❌ Нет в наличии', 'oos'), b('🔁 Есть аналог', 'alt')],
+    [b('✅ Подтвердить', 'ok'), b('⏳ Срок', 'eta')],
+    [b('✍️ Своё', 'own')],
+  ]
+  if (kind === 'order') {
+    rows[2].push(b('➡️ Партнёру', 'partner'))
+    rows.push([b('📋 Текст для партнёра', 'ptxt')])
+  }
+  return { inline_keyboard: rows }
+}
+
+async function tgRequest(token: string, chatId: string, text: string, markdown: boolean, replyMarkup?: TgReplyMarkup) {
   const res = await fetch(tgUrl(token, 'sendMessage'), {
     method: 'POST',
     headers: tgRelayHeaders({ 'Content-Type': 'application/json' }),
-    body: JSON.stringify({ chat_id: chatId, text, ...(markdown ? { parse_mode: 'Markdown' } : {}) }),
+    body: JSON.stringify({
+      chat_id: chatId,
+      text,
+      ...(markdown ? { parse_mode: 'Markdown' } : {}),
+      ...(replyMarkup ? { reply_markup: replyMarkup } : {}),
+    }),
     // Без таймаута зависший коннект к api.telegram.org вешал оформление заказа
     signal: AbortSignal.timeout(8000),
   })
@@ -35,18 +60,18 @@ async function tgRequest(token: string, chatId: string, text: string, markdown: 
   return { ok: res.ok, status: res.status, body }
 }
 
-async function sendOne(token: string, chatId: string, text: string): Promise<boolean> {
+async function sendOne(token: string, chatId: string, text: string, replyMarkup?: TgReplyMarkup): Promise<boolean> {
   if (!token || !chatId) {
     console.error('[PLATFORMA] TG not configured: token or chat_id missing')
     return false
   }
   try {
-    let r = await tgRequest(token, chatId, text, true)
+    let r = await tgRequest(token, chatId, text, true, replyMarkup)
     // Ошибка разбора Markdown (400 can't parse entities) не должна терять заказ —
     // повторяем тем же текстом без parse_mode.
     if (!r.ok && r.status === 400 && /parse entities/i.test(r.body)) {
       console.error('[PLATFORMA] TG Markdown parse failed, retry as plain text:', r.body)
-      r = await tgRequest(token, chatId, text.replace(/\\([_*`\[])/g, '$1'), false)
+      r = await tgRequest(token, chatId, text.replace(/\\([_*`\[])/g, '$1'), false, replyMarkup)
     }
     if (!r.ok) console.error(`[PLATFORMA] TG API error ${r.status}:`, r.body)
     return r.ok
@@ -57,8 +82,8 @@ async function sendOne(token: string, chatId: string, text: string): Promise<boo
 }
 
 // Отправка в наш чат — полный заказ с контактами
-export async function sendTG(text: string): Promise<boolean> {
-  return sendOne(TG_TOKEN, TG_CHAT_ID, text)
+export async function sendTG(text: string, replyMarkup?: TgReplyMarkup): Promise<boolean> {
+  return sendOne(TG_TOKEN, TG_CHAT_ID, text, replyMarkup)
 }
 
 // Отправка в фирму-поставщик — только состав заказа, без контактов клиента

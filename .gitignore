@@ -43,3 +43,6 @@ src/catalog.json
 
 # журнал заказов (см. src/lib/orderStore.ts)
 .data/
+
+# poller state
+.tg-poller-offset*
