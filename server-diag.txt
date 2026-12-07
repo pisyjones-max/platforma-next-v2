@@ -1,0 +1,125 @@
+Warning: Permanently added '185.197.75.101' (ED25519) to the list of known hosts.
+== date/uptime
+Mon Dec  7 23:42:38 UTC 2026
+ 23:42:38 up 4 days, 19:34,  2 users,  load average: 0.16, 0.03, 0.01
+== pm2
+┌────┬─────────────────┬─────────────┬────────
+│ id │ name            │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem    
+├────┼─────────────────┼─────────────┼────────
+│ 6  │ ads             │ default     │ N/A     │ fork    │ 76422    │ 4D     │ 3    │ online    │ 0%       │ 33.5mb   
+│ 4  │ gzhel           │ default     │ N/A     │ fork    │ 908      │ 4D     │ 0    │ online    │ 0%       │ 36.4mb   
+│ 5  │ hub             │ default     │ 1.0.0   │ fork    │ 910      │ 4D     │ 0    │ online    │ 0%       │ 38.6mb   
+│ 0  │ platforma       │ default     │ N/A     │ fork    │ 258370   │ 11h    │ 1    │ online    │ 0%       │ 75.6mb   
+│ 7  │ platforma-ai    │ default     │ 16.2.9  │ fork    │ 93111    │ 4D     │ 3    │ online    │ 0%       │ 33.1mb   
+│ 1  │ sk-craft        │ default     │ N/A     │ fork    │ 887      │ 4D     │ 0    │ online    │ 0%       │ 36.2mb   
+│ 2  │ sven            │ default     │ 16.2.9  │ fork    │ 72345    │ 4D     │ 4349 │ online    │ 0%       │ 201.0mb  
+│ 8  │ tg-poller       │ default     │ 0.1.0   │ fork    │ 260320   │ 11h    │ 0    │ online    │ 0%       │ 79.9mb   
+└────┴─────────────────┴─────────────┴────────
+host metrics | cpu: 0.9% | ram usage: 35.2% | eth0: ⇓ 1kb/s ⇑ 2kb/s | disk: ⇓ 1kb/s ⇑ 22kb/s / 72.66%
+== деплой: последний коммит на сервере
+448e8fa6 Быстрые ответы клиенту из Telegram: кнопки под заказом, черновик
+2b39cb28 Быстрые ответы клиенту из Telegram: кнопки под заказом, черновик
+31ac97db seo: self-canonical для публичных страниц (убрали склейку с главной)
+== platforma error.log: последние ошибки про заказ/Telegram/сеть
+Error: Failed to find Server Action "6685c30914a5502467c53a5ce6af0ca308a82308". This request might be from an older or newer deployment.
+Error: Failed to find Server Action "ed0022cb77d8be69502aea48677aae17dbef68dc". This request might be from an older or newer deployment.
+[PLATFORMA] TG not configured: token or chat_id missing
+[ORDER] supplier TG delivery failed
+[PLATFORMA] TG error: Error [TimeoutError]: The operation was aborted due to timeout
+[PLATFORMA] TG error: Error [TimeoutError]: The operation was aborted due to timeout
+[PLATFORMA] TG not configured: token or chat_id missing
+[ORDER] supplier TG delivery failed
+[PLATFORMA] TG not configured: token or chat_id missing
+[PLATFORMA] TG error: Error [TimeoutError]: The operation was aborted due to timeout
+[ORDER] supplier TG delivery failed
+[ORDER] main TG delivery FAILED, order saved as 1796647018142-9w8b: +7 (933) 203-30-05
+[PLATFORMA] TG not configured: token or chat_id missing
+[PLATFORMA] TG error: Error [TimeoutError]: The operation was aborted due to timeout
+[ORDER] supplier TG delivery failed
+[ORDER] main TG delivery FAILED, order saved as 1796647036014-8573: +7 (933) 203-30-05
+[PLATFORMA] TG error: Error [TimeoutError]: The operation was aborted due to timeout
+[PLATFORMA] TG error: Error [TimeoutError]: The operation was aborted due to timeout
+[PLATFORMA] TG error: Error [TimeoutError]: The operation was aborted due to timeout
+[PLATFORMA] TG not configured: token or chat_id missing
+[PLATFORMA] TG error: Error [TimeoutError]: The operation was aborted due to timeout
+[ORDER] supplier TG delivery failed
+[ORDER] main TG delivery FAILED, order saved as 1796656345801-n3eh: +7 (915) 468-39-25
+[PLATFORMA] TG not configured: token or chat_id missing
+[PLATFORMA] TG error: Error [TimeoutError]: The operation was aborted due to timeout
+[ORDER] supplier TG delivery failed
+[ORDER] main TG delivery FAILED, order saved as 1796656430250-aw63: +7 (915) 468-39-25
+[PLATFORMA] TG error: Error [TimeoutError]: The operation was aborted due to timeout
+[PLATFORMA] TG error: Error [TimeoutError]: The operation was aborted due to timeout
+[PLATFORMA] TG error: Error [TimeoutError]: The operation was aborted due to timeout
+== platforma out.log: строки [ORDER]/[PLATFORMA]
+== последние 15 строк error.log целиком
+  SYNTAX_ERR: 12,
+  INVALID_MODIFICATION_ERR: 13,
+  NAMESPACE_ERR: 14,
+  INVALID_ACCESS_ERR: 15,
+  VALIDATION_ERR: 16,
+  TYPE_MISMATCH_ERR: 17,
+  SECURITY_ERR: 18,
+  NETWORK_ERR: 19,
+  ABORT_ERR: 20,
+  URL_MISMATCH_ERR: 21,
+  QUOTA_EXCEEDED_ERR: 22,
+  TIMEOUT_ERR: 23,
+  INVALID_NODE_TYPE_ERR: 24,
+  DATA_CLONE_ERR: 25
+}
+== слушающие порты node
+127.0.0.1:3200
+*:3001
+== /api/admin/health через localhost:3200 (статус Telegram и KV, токенов в ответе нет)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot GET /api/admin/health</pre>
+</body>
+</html>
+
+== прямой доступ VDS -> api.telegram.org (ожидаемо может не работать)
+direct http=302 t=0.125627s
+== ретранслятор: host=shy-limit-0b22.pisyjones.workers.dev
+relay root http=000 t=15.000426s
+== getMe через ретранслятор (только ok/описание)
+
+== getMe второго бота
+
+== tg-poller
+│ status            │ online                                          │
+│ restarts          │ 0                                               │
+│ uptime            │ 11h                                             │
+│ unstable restarts │ 0                                               │
+2026-12-07T23:39:46: [tg-poller:main] tick error: fetch failed
+2026-12-07T23:40:01: [tg-poller:main] tick error: fetch failed
+2026-12-07T23:40:17: [tg-poller:main] tick error: fetch failed
+2026-12-07T23:40:32: [tg-poller:main] tick error: fetch failed
+2026-12-07T23:40:48: [tg-poller:main] tick error: fetch failed
+2026-12-07T23:41:03: [tg-poller:main] tick error: fetch failed
+2026-12-07T23:41:19: [tg-poller:main] tick error: fetch failed
+2026-12-07T23:41:34: [tg-poller:main] tick error: fetch failed
+2026-12-07T23:41:50: [tg-poller:main] tick error: fetch failed
+2026-12-07T23:42:05: [tg-poller:main] tick error: fetch failed
+2026-12-07T23:42:21: [tg-poller:main] tick error: fetch failed
+2026-12-07T23:42:36: [tg-poller:main] tick error: fetch failed
+2026-12-07T23:42:52: [tg-poller:main] tick error: fetch failed
+2026-12-07T23:43:07: [tg-poller:main] tick error: fetch failed
+2026-12-07T23:43:23: [tg-poller:main] tick error: fetch failed
+2026-10-12T15:43:08: [tg-poller] старт, offset = 764911396
+2026-10-21T07:01:23: [tg-poller] сообщение записано: session=js0d5vla tgUpdate=764911396
+2026-10-21T07:02:37: [tg-poller] сообщение записано: session=mzekxpo9 tgUpdate=764911397
+2026-10-27T04:54:08: [tg-poller] сообщение записано: session=nwsa5jm9 tgUpdate=764911398
+2026-10-30T04:27:22: [tg-poller] старт, offset = 764911399
+2026-12-03T04:08:51: [tg-poller] старт, offset = 764911399
+2026-12-07T12:34:53: [tg-poller] быстрые ответы включены; партнёр: не настроен
+2026-12-07T12:35:03: [tg-poller:main] старт, offset = 764911399
+== память/диск
+Mem:            3915        1253         986          21        1988        2662
+/dev/sda1        48G   35G   13G  73% /
+exit=0
