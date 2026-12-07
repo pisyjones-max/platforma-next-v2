@@ -15,6 +15,9 @@ jobs:
           mkdir -p ~/.ssh && printf '%s\n' "$SSH_KEY" > ~/.ssh/id && chmod 600 ~/.ssh/id
           ssh -i ~/.ssh/id -o StrictHostKeyChecking=no -o ConnectTimeout=20 root@185.197.75.101 'bash -s' < scripts/server-diag.sh > log.txt 2>&1
           echo "exit=$?" >> log.txt
+      - name: Print log (запасной путь: сохранение в ci-logs иногда падает по таймауту)
+        if: always()
+        run: cat log.txt
       - name: Save log
         if: always()
         env:
