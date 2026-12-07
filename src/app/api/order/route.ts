@@ -1,7 +1,7 @@
 import { crmTrackForm } from '@/lib/crmServer'
 import { bumpGoal } from '@/lib/metricsStore'
 import { NextRequest, NextResponse } from 'next/server'
-import { sendTG, sendTG2, tgEsc } from '@/lib/telegram'
+import { sendTG, sendTG2, tgEsc, quickReplyKeyboard } from '@/lib/telegram'
 import { fmt } from '@/lib/price'
 import type { CartItem, CheckoutForm } from '@/types/cart'
 import { kvGet, kvSet, isKvConfigured } from '@/lib/kv'
@@ -58,8 +58,10 @@ export async function POST(req: NextRequest) {
   // если TG недоступен, заказ всё равно виден в /admin/orders.
   const lead = await saveLead({ kind: 'order', form, items, total })
 
+  // Под карточкой — кнопки быстрого ответа клиенту (обрабатывает scripts/tg-poller.js)
+  const orderNo = lead.id.split('-')[1] || lead.id
   const [ok, ok2] = await Promise.all([
-    sendTG(textFull),
+    sendTG(`${textFull}\n🆔 Заказ №${orderNo}`, quickReplyKeyboard(lead.id, 'order')),
     sendTG2(textSupplier),
   ])
   if (!ok2) console.error('[ORDER] supplier TG delivery failed')
