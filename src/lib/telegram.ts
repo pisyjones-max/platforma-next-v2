@@ -73,6 +73,12 @@ async function sendOne(token: string, chatId: string, text: string, replyMarkup?
       console.error('[PLATFORMA] TG Markdown parse failed, retry as plain text:', r.body)
       r = await tgRequest(token, chatId, text.replace(/\\([_*`\[])/g, '$1'), false, replyMarkup)
     }
+    // Кнопки — удобство, а не часть заказа: если Telegram отверг сообщение с клавиатурой,
+    // шлём то же сообщение без неё, чтобы заказ не терялся из-за кнопок.
+    if (!r.ok && replyMarkup && r.status >= 400 && r.status < 500) {
+      console.error(`[PLATFORMA] TG rejected message with buttons (${r.status}), retry without buttons:`, r.body)
+      r = await tgRequest(token, chatId, text.replace(/\\([_*`\[])/g, '$1'), false)
+    }
     if (!r.ok) console.error(`[PLATFORMA] TG API error ${r.status}:`, r.body)
     return r.ok
   } catch (e) {
