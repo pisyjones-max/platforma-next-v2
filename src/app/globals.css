@@ -1790,3 +1790,31 @@ main { flex: 1; }
   .gcard-title { font-size: 11.5px; line-height: 1.35; letter-spacing: -0.2px; }
   .gcard-sub { font-size: 12px; }
 }
+
+/* ══ ГЛАВНАЯ: 3D-дом в hero ═══════════════════════════════════════════════ */
+.hh-scene { position: relative; width: 360px; height: 340px; perspective: 1100px; }
+.hh-house { position: absolute; left: 50%; top: 80%; width: 0; height: 0; transform-style: preserve-3d; animation: hh-spin 24s linear infinite; }
+.hh-part, .hh-b { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+.hh-part { animation: hh-ex 16s ease-in-out infinite; }
+.hh-f { position: absolute; box-sizing: border-box; }
+.hh-wall { background: rgba(126,204,154,.14); border: 1px solid #7ECC9A; }
+.hh-slab { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.55); }
+.hh-found { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.4); }
+.hh-brick { background: rgba(190,90,70,.45); border: 1px solid #d9806a; }
+.hh-cap { background: rgba(224,120,86,.7); border: 1px solid #e07856; }
+.hh-pipe { background: rgba(200,210,220,.4); border: 1px solid #c8d2dc; }
+.hh-slope { background: rgba(224,120,86,.3); border: 1px solid #e07856; }
+.hh-gable { background: rgba(224,120,86,.2); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.hh-sky { width: 26px; height: 20px; left: -13px; top: -10px; background: rgba(160,215,255,.45); border: 1px solid #a0d7ff; }
+.hh-ground { position: absolute; width: 280px; height: 280px; left: -140px; top: -140px; transform: translateY(8px) rotateX(90deg); border: 1px dashed rgba(255,255,255,.25); border-radius: 8px; }
+.hh-win { position: absolute; width: 20px; height: 20px; left: -10px; top: -10px; background: rgba(255,255,255,.28); border: 1px solid #cfeedd; }
+.hh-door { position: absolute; width: 22px; height: 34px; left: -11px; top: -17px; background: rgba(224,120,86,.3); border: 1px solid #e07856; }
+.hh-lab { position: absolute; right: 0; font-size: 12px; font-weight: 600; color: #7ECC9A; background: rgba(255,255,255,.1); border-radius: 12px; padding: 3px 10px; opacity: 0; animation: hh-lab 16s ease-in-out infinite; }
+.hh-lab-roof { top: 6%; } .hh-lab-wall { top: 46%; } .hh-lab-base { top: 86%; }
+@keyframes hh-spin { from { transform: rotateX(-20deg) rotateY(0deg); } to { transform: rotateX(-20deg) rotateY(360deg); } }
+@keyframes hh-ex { 0%,40% { transform: translateY(0); } 55%,80% { transform: translateY(var(--dy, 0px)); } 95%,100% { transform: translateY(0); } }
+@keyframes hh-lab { 0%,45% { opacity: 0; } 55%,80% { opacity: 1; } 90%,100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hh-house { animation: none; transform: rotateX(-20deg) rotateY(-30deg); }
+  .hh-part, .hh-lab { animation: none; }
+}

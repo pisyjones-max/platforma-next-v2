@@ -7,6 +7,7 @@ import { PriceMatchBanner } from '@/components/pricematch/PriceMatchBanner'
 import { SiteOrderBonusBanner } from '@/components/loyalty/SiteOrderBonusBanner'
 import { BrandsMarquee } from '@/components/catalog/BrandsMarquee'
 import { WalkingMascot } from '@/components/ui/WalkingMascot'
+import { HeroHouse } from '@/components/ui/HeroHouse'
 
 const GROUP_ICONS: Record<string, string> = {
   'krovlya':                 '🏠',
@@ -70,8 +71,7 @@ export function GroupsPage({
           </div>
         </div>
         <div className="home-hero-right">
-          <div className="hero-stat"><span>{totalProducts}</span><small>товаров</small></div>
-          <div className="hero-stat"><span>1</span><small>день доставка</small></div>
+          <HeroHouse />
         </div>
       </div>
 
