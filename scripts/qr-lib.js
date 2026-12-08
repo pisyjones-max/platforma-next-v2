@@ -141,6 +141,7 @@ function draftKeyboard(lead, text) {
     if (tg) row.push({ text: '✈️ Telegram', url: tg })
     if (row.length) rows.push(row)
   }
+  if (hasPlaceholder(text) === false && String(text).length <= 256) rows.push([{ text: '📋 Копировать текст', copy_text: { text: String(text) } }])
   rows.push([{ text: '🗑 Убрать черновик', callback_data: 'qd:del' }])
   return { inline_keyboard: rows }
 }
